@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body{
+            background:#f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar{
+            min-height:100vh;
+            background:#111150;
+            padding-top:20px;
+        }
+
+        .sidebar a{
+            color:white;
+            display:block;
+            padding:12px 20px;
+            font-size:16px;
+            text-decoration:none;
+        }
+
+        .sidebar a:hover{
+            background:#1e3a8a;
+            text-decoration:none;
+        }
+
+        /* Dashboard Cards */
+        .card-box{
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            border-radius:10px;
+        }
+        input{
+            border-radius: 10px;
+            height:35px;
+            border:none;
+        }
+        .btnsubmit{
+            width:150px;
+            height:40px;
+            background-color: green;
+            border-radius: 20px;
+            border:none;
+            font-size:20px;
+            color:white;
+        }
+        .btnsubmit a{
+            color:white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <a class="navbar-brand font-weight-bold" href="#">Admin Dashboard</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#adminNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="adminNav">
+        <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item mr-3">
+                <span class="navbar-text text-white">
+                    Welcome,{{ session['admin_email'] }}
+                </span>
+            </li>
+            <li class="nav-item btn btn-light btn-sm">
+                <a href="{{ url_for('logout') }}">
+                    <i class="fa fa-sign-out"></i> Logout
+                </a>
+            </li> 
+        </ul>
+    </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar">
+            <a href="{{ url_for('addcategory') }}"><i class="fa fa-plus"></i> Add Category</a>
+            <a href="{{ url_for('managecategory') }}"><i class="fa fa-edit"></i> Manage Category</a>
+            <a href="{{ url_for('addcourse') }}"><i class="fa fa-book"></i> Add Course</a>
+            <a href="{{ url_for('managecourse') }}"><i class="fa fa-cogs"></i> Manage Course</a>
+            <a href="{{ url_for('manageuser') }}"><i class="fa fa-users"></i> Manage User</a>
+            <a href="{{ url_for('managecontact') }}"><i class="fa fa-address-book"></i> Manage Contact</a>
+        </div>
+
+        
+    </div>
+</div>
+
+</body>
+</html>
